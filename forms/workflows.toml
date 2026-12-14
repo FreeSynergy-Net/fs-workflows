@@ -1,0 +1,175 @@
+# forms description of the fs-workflows frontend "workflows" (the one frontend). IMPORT FORM ONLY (ADR 0096 point 6): the description
+# lives as data in forms.db; this file is imported and is never read at run time. READ ONLY: no menu entry, action or binding names a
+# command that writes (no create, update, delete or run); the module `workflow` has none, and a description never invents one.
+# Pattern: Prototype - modelled on fs-tasks forms/board.toml (a select that chooses the record, the block `board` that shows its cards).
+# Names (blocks, slots, fields, forms) are NAMES: no code, no expression. Component ids = contract/blocks/*.toml of fs-components (block contract 0.4).
+# Source 1 = the steps of the CHOSEN workflow (form cards-in-columns@1.4.0, type Step, scope `workflow:<name>`); the host puts the name chosen in the select in place of `{selected-list}`. The columns are the four of the module: person, ai, machine, other (channel `column`, label `columnLabel`, words `step.column.*` of the module).
+# Source 2 = the list of the workflows (form rows@1.1.0, type Workflow, empty scope): name, title, step count, foreign count; the search by name is the filter `workflow.name` of the module.
+schema = 3
+kind = "frontend"
+id = "workflows"
+extends = "net.freesynergy.Workflows"
+exec = "fs-forms-run"
+title = "workflows-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "workflow@>=0.0.1, <0.1.0"
+
+[[source]]
+elem = "source:1"
+n = 1
+contract = "workflow@>=0.0.1, <0.1.0"
+type = "Step"
+scope = "workflow:{selected-list}"
+
+[[source]]
+elem = "source:2"
+n = 2
+contract = "workflow@>=0.0.1, <0.1.0"
+type = "Workflow"
+scope = "all"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:3"
+kind = "standard-help"
+
+[[page]]
+elem = "page:workflows"
+page = "workflows"
+frame = "workbench"
+navigation = "list-detail"
+
+# The list of the workflows: the select shows the chosen one and lists all of source 2 (name and title). Nothing is chosen at first: the first one is.
+[[page.place]]
+elem = "block:workflows/list"
+at = "side"
+block = "select"
+source = 2
+set = { scope = "all", what = "workflows-pick-what", at-start = "first" }
+
+# The step cards of the chosen workflow: title = the step, four facts (kind word, gate, bot seat, call), the description in the side panel of the block. No lock, menu, drop, order or quick-add: nothing here writes.
+[[page.place]]
+elem = "block:workflows/main"
+at = "main"
+block = "board"
+source = 1
+
+[[page.place.bind]]
+elem = "binding:workflows/main/cards/0"
+slot = "cards"
+nth = 0
+
+[[page.place.bind]]
+elem = "binding:workflows/main/columns/0"
+slot = "columns"
+nth = 0
+grouping = "board"
+
+[[page.place.bind]]
+elem = "binding:workflows/main/card-title/0"
+slot = "card-title"
+nth = 0
+field = "step"
+role = "display"
+
+[[page.place.bind]]
+elem = "binding:workflows/main/card-facts/0"
+slot = "card-facts"
+nth = 0
+field = "kindWord"
+role = "compact"
+
+[[page.place.bind]]
+elem = "binding:workflows/main/card-facts/1"
+slot = "card-facts"
+nth = 1
+field = "gate"
+role = "compact"
+
+[[page.place.bind]]
+elem = "binding:workflows/main/card-facts/2"
+slot = "card-facts"
+nth = 2
+field = "botSeat"
+role = "compact"
+
+[[page.place.bind]]
+elem = "binding:workflows/main/card-facts/3"
+slot = "card-facts"
+nth = 3
+field = "call"
+role = "compact"
+
+# States the host shows without code: a locked binding is shown as a notice, never an empty area.
+[[page.place]]
+elem = "block:workflows/partial"
+at = "partial"
+block = "partial-notice"
+
+[[page.place]]
+elem = "block:workflows/empty"
+at = "empty"
+block = "empty-state"
+title = "workflows-empty-title"
+text = "workflows-empty-text"
+
+# Words. The shared words of the common set (`common.*`, CLAUDE.md section 7a.8) do not exist yet in any repo; the host's standard menus bring their own. The column words (`step.column.*`) are the module's, never copied here.
+
+[[message]]
+elem = "message:workflows-title/de"
+key = "workflows-title"
+lang = "de"
+text = "Workflows"
+
+[[message]]
+elem = "message:workflows-title/en"
+key = "workflows-title"
+lang = "en"
+text = "Workflows"
+
+[[message]]
+elem = "message:workflows-pick-what/de"
+key = "workflows-pick-what"
+lang = "de"
+text = "Workflow"
+
+[[message]]
+elem = "message:workflows-pick-what/en"
+key = "workflows-pick-what"
+lang = "en"
+text = "Workflow"
+
+[[message]]
+elem = "message:workflows-empty-title/de"
+key = "workflows-empty-title"
+lang = "de"
+text = "Noch keine Workflows"
+
+[[message]]
+elem = "message:workflows-empty-title/en"
+key = "workflows-empty-title"
+lang = "en"
+text = "No workflows yet"
+
+[[message]]
+elem = "message:workflows-empty-text/de"
+key = "workflows-empty-text"
+lang = "de"
+text = "Das Modul workflow liefert noch keine Workflows."
+
+[[message]]
+elem = "message:workflows-empty-text/en"
+key = "workflows-empty-text"
+lang = "en"
+text = "The module workflow serves no workflows yet."
+
+# Sample data for pictures and development (--sample-data), never real entries and never written out: the three small flows of the module's own sample (`fs-workflow-service --sample`), the same on every run.
+[sample]
+seed = 5
+anchor = { month = "2026-12", zone = "Europe/Berlin" }
