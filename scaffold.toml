@@ -14,7 +14,7 @@ starter_min = "0.0.25"
 summary = { en = "Workflows", de = "Workflows" }
 description = { en = "Show the workflows of the module workflow and the steps of each one in columns: person, AI, machine, other. Read only.", de = "Die Workflows des Moduls workflow und die Schritte jedes Workflows in Spalten zeigen: Person, KI, Maschine, andere. Nur lesen." }
 
-# PLACEHOLDER (card in CHECKLIST.md): the program owns no contract of its own yet. The id is derived from the name `net.freesynergy.Workflows` (sha256, first 8 bytes, top bit set, the shape of a file id); replace it by the file id of `workflows.capnp` when the contract exists (WO-2).
+# PLACEHOLDER id: `fs-blueprint check` requires a contract id (`field-missing contract` without it). No `workflows.capnp` exists BY DESIGN (the module serves forms, there is no Cap'n Proto contract); the program provides none (`provides = []`). The id is the sha256 of `net.freesynergy.Workflows` (first 8 bytes, top bit set), a name-derived value that stands for no schema file.
 [contract]
 version = "0.1"
 id = "0x9ba766bfa822e276"

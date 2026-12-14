@@ -4,7 +4,7 @@
 # Pattern: Prototype - modelled on fs-tasks forms/board.toml (a select that chooses the record, the block `board` that shows its cards).
 # Names (blocks, slots, fields, forms) are NAMES: no code, no expression. Component ids = contract/blocks/*.toml of fs-components (block contract 0.4).
 # Source 1 = the steps of the CHOSEN workflow (form cards-in-columns@1.4.0, type Step, scope `workflow:<name>`); the host puts the name chosen in the select in place of `{selected-list}`. The columns are the four of the module: person, ai, machine, other (channel `column`, label `columnLabel`, words `step.column.*` of the module).
-# Source 2 = the list of the workflows (form rows@1.1.0, type Workflow, empty scope): name, title, step count, foreign count; the search by name is the filter `workflow.name` of the module.
+# Source 2 = the list of the workflows (form rows@1.1.0, type Workflow, no scope key = empty scope; the module refuses any other): name, title, step count, foreign count; the search by name is the filter `workflow.name` of the module.
 schema = 3
 kind = "frontend"
 id = "workflows"
@@ -29,7 +29,6 @@ elem = "source:2"
 n = 2
 contract = "workflow@>=0.0.1, <0.1.0"
 type = "Workflow"
-scope = "all"
 
 [[menu]]
 elem = "menu:0"
@@ -51,7 +50,7 @@ elem = "block:workflows/list"
 at = "side"
 block = "select"
 source = 2
-set = { scope = "all", what = "workflows-pick-what", at-start = "first" }
+set = { what = "workflows-pick-what", at-start = "first" }
 
 # The step cards of the chosen workflow: title = the step, four facts (kind word, gate, bot seat, call), the description in the side panel of the block. No lock, menu, drop, order or quick-add: nothing here writes.
 [[page.place]]
