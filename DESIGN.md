@@ -1,27 +1,35 @@
-# FreeSynergy Workflows - design (draft)
+# FreeSynergy Workflows - design
 
-Status: draft, no code. Everything here is a plan; what is not built says so.
+Status: the first version is a read-only view. What is not built says so (see CHECKLIST.md).
 
-## Place in the model (ADR 0076)
-Procedures (the 'how'). Goals are in fs-tasks, procedures here: a procedure can create tasks for human steps, a task can point to a procedure.
+## What it is
+A program in the FreeSynergy model (ADR 0076: procedures, the "how"). It is a pure description (CLAUDE.md section 12: no code, no own types, no copies): `scaffold.toml` (the manifest), `forms/workflows.toml` (the layout), `catalog/`, `packaging/`. The window is drawn by the forms host (`fs-starter`, `fs-forms-run`).
 
-## Standards
-Serverless Workflow 1.0 (YAML, FS profile with `freesynergy.net:*` extensions); ValueFlows `Recipe`/`Process`.
+## What it shows
+- The LIST of the workflows (form `rows@1.1.0` of the module `workflow`: name, title, step count, foreign count; search by name or title).
+- For the chosen workflow its STEPS as cards (form `cards-in-columns@1.4.0`): one column per actor of the step, person / ai / machine / other; a card shows the step, its kind word, gate, bot seat and call.
+- Nothing writes: the module `workflow` serves no write command, and the layout names none.
 
-## Facets
-A workflow view is a building block every program can show ("what can be done here"), built from the program manifest (ADR 0074, 0076 section 2). The more programs are installed, the more procedures are possible.
+## Where the data lives
+The workflows are objects (kinds `workflows` and `steps`) in the module `workflow` (repo fs-module-workflow). The 73 flow files of `fs-tool-release/workflows` are a transitional working copy that the module imports; the program never reads them. The old claim of this file (Serverless Workflow 1.0 as the standard of this program) no longer holds: the import of that format is the module's business (format package `fs-workflow-import-swf`), not the program's.
+
+## Place of each part
+| Part | Owner |
+|---|---|
+| Workflow, Step, checks, import | module `workflow` |
+| Capability keys `workflow`, `workflow.list`, `workflow.get` | fs-kernel-interfaces (0.6.19) |
+| Block `board`, `select`, texts of the columns (`step.column.*`) | fs-components, module `workflow` |
+| Window, menus, help | the forms host (Scaffold) |
+| This program | the choice of the forms and the words around them |
 
 ## Rules that apply to every FreeSynergy program
 - One program, one interface (ADR 0050); commands with `supported` (ADR 0066); capabilities (ADR 0068).
-- One manifest (actions, objects, attributes) produces menus, workflow building blocks, REST (OpenAPI), MCP tools and the
-  catalog entry (ADR 0076 section 2).
-- Layers are separate (ADR 0074): the program delivers functions and data, a frontend arranges, a style styles; motion and
-  sound are their own layers. No colors, spacing or fonts in the program.
-- Every program ships a default frontend and has at least two frontends in the end.
-- Own data stays in the person's own data folder; sync and storage follow fs-objects and fs-files.
+- Layers are separate (ADR 0074): the program delivers a description, a frontend arranges, a style styles. No colors, spacing or fonts here.
+- Shared words (`common.*`), icons (freedesktop names) and media exist once and are referred to by name (define once, refer everywhere). No icon is drawn or stored here.
+- Own data stays in the module's store; this program stores none.
 
 ## Related decisions
-ADR 0076; ADR 0074 (manifest, layers); ADR 0066 (commands). All decisions: [fs-documentation](https://github.com/FreeSynergy/fs-documentation).
+ADR 0076; ADR 0074; ADR 0096 (programs are a blueprint plus a forms description); ADR 0099. All decisions: [fs-documentation](https://github.com/FreeSynergy/fs-documentation).
 
 ## Open
-Everything: first design round, interface (Cap'n Proto) and manifest, first frontend (pictures first).
+See CHECKLIST.md: write forms (create, change), the run view, the workflow editor, per-user views, the steps graph.
