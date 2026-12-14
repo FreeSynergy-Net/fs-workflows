@@ -18,7 +18,7 @@ The workflows are objects (kinds `workflows` and `steps`) in the module `workflo
 |---|---|
 | Workflow, Step, checks, import | module `workflow` |
 | Capability keys `workflow`, `workflow.list`, `workflow.get` | fs-kernel-interfaces (0.6.19) |
-| Block `board`, `select`, texts of the columns (`step.column.*`) | fs-components, module `workflow` |
+| Block `board`, `grid`, texts of the columns (`step.column.*`) | fs-components, module `workflow` |
 | Window, menus, help | the forms host (Scaffold) |
 | This program | the choice of the forms and the words around them |
 

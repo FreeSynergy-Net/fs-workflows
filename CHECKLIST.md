@@ -6,7 +6,8 @@ Open items for this repo (CLAUDE.md section 6). Tick the existing line in the co
 - [ ] 14.12. `[contract] id` in scaffold.toml is a name-derived placeholder: the blueprint check demands an id, but no `workflows.capnp` exists by design (forms, no contract); drop it when the blueprint allows a program without a contract (fs-tool-release card)
 - [ ] 14.12. module floor `workflow` 0.0.1: raise to the first tag of fs-module-workflow and add the tag to the catalog; pins `[ci] release` and the CI callers follow the fs-tool-release pin of the day
 - [ ] 14.12. verify with the REAL module: the installed fs-starter 0.0.25 refuses the module (`command-capability-unknown`, keys of fs-kernel-interfaces 0.6.19); re-run `fs-starter --check-system --description forms/workflows.toml` with a starter that knows them, then the picture with the real flows (`fs-workflow-service --sources ...`)
-- [ ] 14.12. the list is a `select` (dropdown) because the host draws no other block with source rows today; place `grid` or `sidebar` with the columns name, title, step count, foreign count and the search by name when the host binds them (fs-forms-run card)
+- [x] 14.12. the list is a permanent `grid` (rows form), not a dropdown: all workflows are visible (done 14.12.; user complaint that only one shows)
+- [ ] 14.12. bind the `grid` columns name, title, step count, foreign count and the search by name when the host binds them (fs-forms-run card); not checked in a window yet
 - [ ] 14.12. place `single-record@1.3.0` (one workflow: title, summary, old names, counts) beside the cards
 - [ ] 14.12. the block `board` draws "+ Karte hinzufuegen" (add card) although nothing is bound; hide it for a read-only source (host card)
 - [ ] 14.12. shared words: no `common.*` set exists yet; when it does, use it for the standard words and keep only `workflows-*` here
