@@ -19,3 +19,30 @@ Open items for this repo (CLAUDE.md section 6). Tick the existing line in the co
 - [ ] 14.12. per-user views (which workflows a person may see): later, with the module's rights
 - [ ] 14.12. the flow files package (73 files to `/usr/share/freesynergy/workflows`) and the launcher `fs-workflows` are not part of this repo (C1); check the desktop entry `Exec=fs-workflows` against it
 - [ ] 14.12. NOT verified: the window in a real session with the installed package (`dnf install`, `fs-workflows`); only the picture of the description with sample data was drawn
+- [ ] 21.12. Add a checklist file · No CHECKLIST.md on origin
+- [ ] 21.12. Add-card row and dropdown cards · Cards for hiding the add-card row and the host dropdown
+- [ ] 21.12. Build the workflow program · Procedures as Serverless Workflow 1.0; no code yet, nothing installable; design in DESIGN.md
+- [ ] 21.12. Catalog entries for the workflow program not made · the catalog entries need existing tags for the module and program and the frontend id; to be done after the tags
+- [ ] 21.12. Catalog offers for workflow program and module · Catalog offers the workflow program with requirements on the module, frontend and flow package, and the module with its person requirement from rpm metadata
+- [ ] 21.12. Control flow in workflows from v1 · Workflows include if, loops (repeat and while) and groups or functions in v1
+- [ ] 21.12. Each program publishes its commands as workflow blocks · Every program publishes its commands and objects as workflow blocks; workflows_v1 must carry this
+- [ ] 21.12. Flows package not yet in the workflow program · the flow files are not copied and the workflow service says why the list is empty; cards are in both checklists; the flows package needs its own repo
+- [ ] 21.12. Out of the first workflow release · Run input off-spec in about 55 tasks, nested tasks, round trip, search, edit, run view, editor and graph, per-user views, texts, icons, reload, maker and platform command stay cards named in release notes
+- [ ] 21.12. Program 0.0.1 pins and minimum starter version · the minimum starter version must go from 0.0.25 to 0.14.0, the CI and release callers must pin tool commit 55aca0ac, and the changelog must say read only, not tried
+- [ ] 21.12. Program package needs a data-package requirement on the flow files · the program's scaffold file gets a data entry for the flow package, so installing the program pulls the flows; this is a change on the program repo
+- [ ] 21.12. Program repo not checked · no local clone exists and origin was not checked
+- [ ] 21.12. Reminders as an adjustable workflow · Reminders appear on the device and by mail or message, set up as a workflow
+- [ ] 21.12. Rules over several modules as workflows · Rules that span modules are workflows (always traceable), not a new module
+- [ ] 21.12. Run object wraps work · The run (Lauf) is a content-neutral object that wraps the work, collects data per station and is usable elsewhere; it only collects, it computes nothing
+- [ ] 21.12. Share-setup workflow for single-person installs · When someone else joins a single-person install, a workflow "set up sharing" configures it; the single-person owner is admin automatically
+- [ ] 21.12. Status command returns states, not yes or no · The check command becomes a status command with several states, part of the workflow; the board is only a view
+- [ ] 21.12. Surveys as workflows across several screens · A survey is a workflow spanning several screens
+- [ ] 21.12. Windows job on workflows program · Windows job red on generated install line for the data package; generator defect
+- [ ] 21.12. Windows red on version-unknown workflow module · Windows job red only because module workflow 0.0.1 has no version; landing by hand, no tag before the module is tagged and windows is green
+- [ ] 21.12. Workflow language not built · the workflow language (Serverless Workflow) is decided, but the workflow repo is empty
+- [ ] 21.12. Workflow list pane shows one workflow only · The list pane shows only one workflow and cannot switch by scroll or Down; the host draws a dropdown instead of a rows block
+- [ ] 21.12. Workflow program check fails on the neutral check install · the neutral check cannot install its tool at the pinned tool commit (registry index reads stale, selecting version 0.7.4 fails with candidates 0.6.19); a tool defect; the program tag waits for the fix or an accepted red check
+- [ ] 21.12. Workflow program first working version · Release a first working version of the workflow program with read-only list and get, port to the released line, remove the dev patch, release caller on the current tool pin, Windows on
+- [ ] 21.12. Workflow program has no release · the workflow program has no tag or release and 16 open checklist cards; it waits on the workflow module release
+- [ ] 21.12. Workflow steps generated from contracts · Workflow steps are generated from the contracts, like CLI and MCP commands
+- [ ] 21.12. Workflows program description · description pushed; open: the list pane shows one workflow, the add-card row is shown, the module is not tagged, the contract id is a placeholder, and nothing was checked against a real module
