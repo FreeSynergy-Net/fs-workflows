@@ -46,3 +46,7 @@ Open items for this repo (CLAUDE.md section 6). Tick the existing line in the co
 - [ ] 21.12. Workflow program has no release · the workflow program has no tag or release and 16 open checklist cards; it waits on the workflow module release
 - [ ] 21.12. Workflow steps generated from contracts · Workflow steps are generated from the contracts, like CLI and MCP commands
 - [ ] 21.12. Workflows program description · description pushed; open: the list pane shows one workflow, the add-card row is shown, the module is not tagged, the contract id is a placeholder, and nothing was checked against a real module
+- [ ] 21.12. Land the read-only workflows program · The program is a description only and lists workflows and the steps of one as cards; the branch is approved but not landed. (started)
+- [ ] 21.12. Program repo has no forms file on main and no release tag · The forms file for the list is not on main; the release tag v0.0.1 is missing.
+- [ ] 21.12. Show workflows as objects in fs-workflows · Workflows should be entered into fs-workflows through MCP so they can be seen and run there.
+- [ ] 21.12. Workflow engine for reminders, door and date finding · The user workflow engine covers reminders, the admission door and date finding.
