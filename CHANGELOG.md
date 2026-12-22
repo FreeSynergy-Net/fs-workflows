@@ -1,8 +1,9 @@
 # Changelog
 
-## 0.0.1 - 22.12.2026
+## 0.0.2 - 22.12.2026
 
 ### English
+- 0.0.1 was tagged but its release run failed (the pinned blueprint of that release did not know the module and the capability `workflow`): the first released version is 0.0.2. The CI callers and the generated files are pinned to fs-tool-release f99a18f2 (pin round 9).
 - Working version, only lightly tested, may change.
 - fs-workflows is now a data package: a read-only view of the workflows of the module `workflow` (a list, and the steps of the chosen workflow as cards in the columns person, AI, machine, other). Manifest `scaffold.toml`, layout `forms/workflows.toml`, settings entry, texts (en, de), packaging (desktop file, layout file, frontend metainfo), CI callers (check, windows, release; fs-tool-release `87cf0b0168075e12fc3f75f90c9d0aca32e23024`).
 - Replaced: the old claim in DESIGN.md (Serverless Workflow 1.0, no code, "workflow view as a building block"). The import of that format is the module's business.
