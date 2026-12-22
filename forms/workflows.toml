@@ -4,7 +4,7 @@
 # Pattern: Prototype - modelled on fs-tasks forms/board.toml (a list that chooses the record, the block `board` that shows its cards).
 # Names (blocks, slots, fields, forms) are NAMES: no code, no expression. Component ids = contract/blocks/*.toml of fs-components (block contract 0.4).
 # Source 1 = the steps of the CHOSEN workflow (form cards-in-columns@1.4.0, type Step, scope `workflow:<name>`); the host puts the name chosen in the list in place of `{selected-list}`. The columns are the four of the module: person, ai, machine, other (channel `column`, label `columnLabel`, words `step.column.*` of the module).
-# Source 2 = the list of the workflows (form rows@1.1.0, type Workflow, no scope key = empty scope; the module refuses any other): name, title, step count, foreign count; the search by name is the filter `workflow.name` of the module.
+# Source 2 = the list of the workflows (form rows@1.2.0, type Workflow, no scope key = empty scope; the module refuses any other): name, title, step count, foreign count, family, status; the search by name is the filter `workflow.name` of the module.
 schema = 3
 kind = "frontend"
 id = "workflows"
