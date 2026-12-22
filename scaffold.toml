@@ -23,11 +23,11 @@ provides = []
 [ci]
 release = "02313ae4f95511cbd911d9e8ec9ddbee23c67aa3"
 
-# Art 1: the module workflow (fs-module-workflow) owns the types Workflow and Step. It serves the forms rows@1.1.0 (the list), single-record@1.3.0 (one workflow) and cards-in-columns@1.4.0 (the steps of one workflow) and the commands workflow.list and workflow.get; it has NO write command. Floor 0.0.1: the first version (main 6a9a9861, not tagged yet).
+# Art 1: the module workflow (fs-module-workflow) owns the types Workflow and Step. It serves the forms rows@1.2.0 (the list, with the read-only values family and status), single-record@1.3.0 (one workflow) and cards-in-columns@1.4.0 (the steps of one workflow) and the commands workflow.list and workflow.get; it has NO write command. Floor 0.1.0: the first tagged version of the module (viewer rows, rows@1.2.0).
 [[module]]
 name = "workflow"
 kind = "standard"
-version = "0.0.1"
+version = "0.1.0"
 
 [[type]]
 name = "Workflow"
