@@ -4,7 +4,7 @@
 
 | What | Block | Source | Form of the module `workflow` |
 |---|---|---|---|
-| the list of the workflows (side) | `grid` | 2, type `Workflow`, no scope key (empty scope) | `rows@1.1.0` |
+| the list of the workflows (side) | `grid` | 2, type `Workflow`, no scope key (empty scope) | `rows@1.2.0` |
 | the step cards of the chosen workflow (main) | `board` | 1, type `Step`, scope `workflow:{selected-list}` | `cards-in-columns@1.4.0` |
 
 The row id of the list is the workflow name, so `{selected-list}` is the name the module wants after `workflow:`. The columns are the module's four (person, ai, machine, other; channel `column`, label `columnLabel`, words `step.column.*`). The four card facts are `kindWord`, `gate`, `botSeat`, `call`; the title is `step`.
