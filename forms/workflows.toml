@@ -45,60 +45,66 @@ frame = "workbench"
 navigation = "list-detail"
 
 # The list of the workflows: a permanent list (block `grid`, form rows@1.2.0) that shows ALL of source 2 (title, family, name, status, step count) at once, never a
-# dropdown; it takes the MAIN area because the side pane (~195 px) clips the columns; the row the person takes is the workflow the board (side) shows.
+# dropdown; it and the step board are the two panes of ONE `split` frame in `main` (62 / 38, a movable divider; C6: the side pane width is the workbench's, so the side clips the grid); the row the person takes is the workflow the board shows.
 [[page.place]]
-elem = "block:workflows/list"
+elem = "frame:workflows/split"
 at = "main"
+frame = "split"
+set = { axis = "row", sizes = "62 38" }
+
+[[page.place.place]]
+elem = "block:workflows/list"
+at = "pane"
 block = "grid"
 source = 2
 
 # The step cards of the chosen workflow: title = the step, four facts (kind word, gate, bot seat, call), the description in the side panel of the block. No lock, menu, drop, order or quick-add: nothing here writes.
-[[page.place]]
+[[page.place.place]]
 elem = "block:workflows/main"
-at = "side"
+at = "pane"
 block = "board"
 source = 1
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:workflows/main/cards/0"
 slot = "cards"
 nth = 0
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:workflows/main/columns/0"
 slot = "columns"
 nth = 0
 grouping = "board"
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:workflows/main/card-title/0"
 slot = "card-title"
 nth = 0
 field = "step"
 role = "display"
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:workflows/main/card-facts/0"
 slot = "card-facts"
 nth = 0
 field = "kindWord"
 role = "compact"
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:workflows/main/card-facts/1"
 slot = "card-facts"
 nth = 1
 field = "gate"
 role = "compact"
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:workflows/main/card-facts/2"
 slot = "card-facts"
 nth = 2
 field = "botSeat"
 role = "compact"
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:workflows/main/card-facts/3"
 slot = "card-facts"
 nth = 3
