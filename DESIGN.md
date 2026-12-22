@@ -6,7 +6,7 @@ Status: the first version is a read-only view. What is not built says so (see CH
 A program in the FreeSynergy model (ADR 0076: procedures, the "how"). It is a pure description (CLAUDE.md section 12: no code, no own types, no copies): `scaffold.toml` (the manifest), `forms/workflows.toml` (the layout), `catalog/`, `packaging/`. The window is drawn by the forms host (`fs-starter`, `fs-forms-run`).
 
 ## What it shows
-- The LIST of the workflows (form `rows@1.1.0` of the module `workflow`: name, title, step count, foreign count; search by name or title).
+- The LIST of the workflows (form `rows@1.2.0` of the module `workflow`: name, title, step count, foreign count; search by name or title).
 - For the chosen workflow its STEPS as cards (form `cards-in-columns@1.4.0`): one column per actor of the step, person / ai / machine / other; a card shows the step, its kind word, gate, bot seat and call.
 - Nothing writes: the module `workflow` serves no write command, and the layout names none.
 
