@@ -46,3 +46,4 @@ Open items for this repo (CLAUDE.md section 6). Tick the existing line in the co
 - [ ] 21.12. Workflow program has no release · the workflow program has no tag or release and 16 open checklist cards; it waits on the workflow module release
 - [ ] 21.12. Workflow steps generated from contracts · Workflow steps are generated from the contracts, like CLI and MCP commands
 - [ ] 21.12. Workflows program description · description pushed; open: the list pane shows one workflow, the add-card row is shown, the module is not tagged, the contract id is a placeholder, and nothing was checked against a real module
+- [ ] 22.12. Layout try (c9): list in `main`, step board in `side` so the list is readable; the real answer is a wider pane or a list-detail split in the host (card to C14/C6); check what the board looks like in a narrow side pane once a row is chosen.
