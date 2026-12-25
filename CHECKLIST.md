@@ -2,48 +2,50 @@
 
 Open items for this repo (CLAUDE.md section 6). Tick the existing line in the commit that does the work.
 
-- [ ] 14.12. blueprint catalog (`fs-tool-release/crates/fs-blueprint/catalog/fs.toml`) lacks the capability `workflow` and the module `workflow`: `fs-blueprint check` of this repo is red (`capability-unknown`, `module-unknown`) until both are added (needs fs-kernel-interfaces 0.6.19 and a tag of fs-module-workflow)
-- [ ] 14.12. `[contract] id` in scaffold.toml is a name-derived placeholder: the blueprint check demands an id, but no `workflows.capnp` exists by design (forms, no contract); drop it when the blueprint allows a program without a contract (fs-tool-release card)
-- [ ] 14.12. module floor `workflow` 0.0.1: raise to the first tag of fs-module-workflow (22.12.: floor raised to 0.3.0 in scaffold.toml and the form contracts; the blueprint catalog (fs.toml) already names module and capability `workflow`; tick when the catalog lists the tag) and add the tag to the catalog; pins `[ci] release` and the CI callers follow the fs-tool-release pin of the day
-- [ ] 14.12. verify with the REAL module: the installed fs-starter 0.0.25 refuses the module (`command-capability-unknown`, keys of fs-kernel-interfaces 0.6.19); re-run `fs-starter --check-system --description forms/workflows.toml` with a starter that knows them, then the picture with the real flows (`fs-workflow-service --sources ...`)
+Sorted 25.12.2026: 44 open lines became 24; every closed line says why and keeps its first words, nothing is deleted. Open lines end in their class: REAL (doable now), WAITS <owner>, DECISION, LATER.
+
+- [x] 25.12. CLOSED (done: the blueprint catalog names the capability and the module, the check is green at v0.0.2): 14.12. blueprint catalog (`fs-tool-release/crates/fs-blueprint/catalog/fs.toml`) lacks the capability `workflo...
+- [ ] 14.12. `[contract] id` in scaffold.toml is a name-derived placeholder: the blueprint check demands an id, but no `workflows.capnp` exists by design (forms, no contract); drop it when the blueprint allows a program without a contract (fs-tool-release card) · sorted 25.12.: WAITS tool (blueprint accepts a program without a contract)
+- [x] 25.12. CLOSED (done: floor 0.3.0 is in scaffold.toml): 14.12. module floor `workflow` 0.0.1: raise to the first tag of fs-module-workflow (22.12.: floor raised to 0....
+- [x] 25.12. CLOSED (done 25.12.: fs-starter 0.15.9 --check-system --description . with the installed module 0.4.2: module-up, read rows 16 records, cards-in-columns 29 records, program-checked ok (the reds are other modules, not this program)): 14.12. verify with the REAL module: the installed fs-starter 0.0.25 refuses the module (`command-capability-un...
 - [x] 14.12. the list is a permanent `grid` (rows form), not a dropdown: all workflows are visible (done 14.12.; user complaint that only one shows)
-- [ ] 14.12. bind the `grid` columns name, title, step count, foreign count and the search by name when the host binds them (fs-forms-run card); not checked in a window yet
-- [ ] 14.12. place `single-record@1.3.0` (one workflow: title, summary, old names, counts) beside the cards
-- [ ] 14.12. the block `board` draws "+ Karte hinzufuegen" (add card) although nothing is bound; hide it for a read-only source (host card)
-- [ ] 14.12. shared words: no `common.*` set exists yet; when it does, use it for the standard words and keep only `workflows-*` here
-- [ ] 14.12. icons: the package names no icon yet; add the freedesktop name (e.g. `view-list-details`) in scaffold.toml when the blueprint takes an icon key and fs-icons offers it
-- [ ] 14.12. sample data: `[sample]` is the generic generator (seed), pictures show lorem words; use the module's three sample flows (`fs-workflow-service --sample`) when the host can take a fixed set
-- [ ] 14.12. write forms (create, change, delete a workflow or step): later, when the module has the commands (edit slice, drafts and accept)
-- [ ] 14.12. run view (what runs, state, trail): later, with the runner of the module (own full security review first)
-- [ ] 14.12. workflow editor and the steps graph (node editor): later
-- [ ] 14.12. per-user views (which workflows a person may see): later, with the module's rights
-- [ ] 14.12. the flow files package (73 files to `/usr/share/freesynergy/workflows`) and the launcher `fs-workflows` are not part of this repo (C1); check the desktop entry `Exec=fs-workflows` against it
-- [ ] 14.12. NOT verified: the window in a real session with the installed package (`dnf install`, `fs-workflows`); only the picture of the description with sample data was drawn
-- [ ] 21.12. Add a checklist file · No CHECKLIST.md on origin
-- [ ] 21.12. Add-card row and dropdown cards · Cards for hiding the add-card row and the host dropdown
-- [ ] 21.12. Build the workflow program · Procedures as Serverless Workflow 1.0; no code yet, nothing installable; design in DESIGN.md
-- [ ] 21.12. Catalog entries for the workflow program not made · the catalog entries need existing tags for the module and program and the frontend id; to be done after the tags
-- [ ] 21.12. Catalog offers for workflow program and module · Catalog offers the workflow program with requirements on the module, frontend and flow package, and the module with its person requirement from rpm metadata
-- [ ] 21.12. Control flow in workflows from v1 · Workflows include if, loops (repeat and while) and groups or functions in v1
-- [ ] 21.12. Each program publishes its commands as workflow blocks · Every program publishes its commands and objects as workflow blocks; workflows_v1 must carry this
-- [ ] 21.12. Flows package not yet in the workflow program · the flow files are not copied and the workflow service says why the list is empty; cards are in both checklists; the flows package needs its own repo
-- [ ] 21.12. Out of the first workflow release · Run input off-spec in about 55 tasks, nested tasks, round trip, search, edit, run view, editor and graph, per-user views, texts, icons, reload, maker and platform command stay cards named in release notes
-- [ ] 21.12. Program 0.0.1 pins and minimum starter version · the minimum starter version must go from 0.0.25 to 0.14.0, the CI and release callers must pin tool commit 55aca0ac, and the changelog must say read only, not tried
-- [ ] 21.12. Program package needs a data-package requirement on the flow files · the program's scaffold file gets a data entry for the flow package, so installing the program pulls the flows; this is a change on the program repo
-- [ ] 21.12. Program repo not checked · no local clone exists and origin was not checked
-- [ ] 21.12. Reminders as an adjustable workflow · Reminders appear on the device and by mail or message, set up as a workflow
-- [ ] 21.12. Rules over several modules as workflows · Rules that span modules are workflows (always traceable), not a new module
-- [ ] 21.12. Run object wraps work · The run (Lauf) is a content-neutral object that wraps the work, collects data per station and is usable elsewhere; it only collects, it computes nothing
-- [ ] 21.12. Share-setup workflow for single-person installs · When someone else joins a single-person install, a workflow "set up sharing" configures it; the single-person owner is admin automatically
-- [ ] 21.12. Status command returns states, not yes or no · The check command becomes a status command with several states, part of the workflow; the board is only a view
-- [ ] 21.12. Surveys as workflows across several screens · A survey is a workflow spanning several screens
-- [ ] 21.12. Windows job on workflows program · Windows job red on generated install line for the data package; generator defect
-- [ ] 21.12. Windows red on version-unknown workflow module · Windows job red only because module workflow 0.0.1 has no version; landing by hand, no tag before the module is tagged and windows is green
-- [ ] 21.12. Workflow language not built · the workflow language (Serverless Workflow) is decided, but the workflow repo is empty
-- [ ] 21.12. Workflow list pane shows one workflow only · The list pane shows only one workflow and cannot switch by scroll or Down; the host draws a dropdown instead of a rows block
-- [ ] 21.12. Workflow program check fails on the neutral check install · the neutral check cannot install its tool at the pinned tool commit (registry index reads stale, selecting version 0.7.4 fails with candidates 0.6.19); a tool defect; the program tag waits for the fix or an accepted red check
-- [ ] 21.12. Workflow program first working version · Release a first working version of the workflow program with read-only list and get, port to the released line, remove the dev patch, release caller on the current tool pin, Windows on
-- [ ] 21.12. Workflow program has no release · the workflow program has no tag or release and 16 open checklist cards; it waits on the workflow module release
-- [ ] 21.12. Workflow steps generated from contracts · Workflow steps are generated from the contracts, like CLI and MCP commands
-- [ ] 21.12. Workflows program description · description pushed; open: the list pane shows one workflow, the add-card row is shown, the module is not tagged, the contract id is a placeholder, and nothing was checked against a real module
-- [ ] 22.12. Layout (c9): list and step board are the two panes of a `split` frame in `main` (picture wfview9.png: list left, board right, empty until a row is chosen); not checked with a chosen row in a window yet (needs a `--steps` click file); a place width attribute for the side is not in the format (card to C6 only if a use appears).
+- [ ] 14.12. bind the `grid` columns name, title, step count, foreign count and the search by name when the host binds them (fs-forms-run card); not checked in a window yet · sorted 25.12.: WAITS host (fs-forms-run binds)
+- [ ] 14.12. place `single-record@1.3.0` (one workflow: title, summary, old names, counts) beside the cards · sorted 25.12.: REAL (the starter check says single-record@1.3 is not probed)
+- [ ] 14.12. the block `board` draws "+ Karte hinzufuegen" (add card) although nothing is bound; hide it for a read-only source (host card) · sorted 25.12.: WAITS host
+- [ ] 14.12. shared words: no `common.*` set exists yet; when it does, use it for the standard words and keep only `workflows-*` here · sorted 25.12.: WAITS shared words set
+- [ ] 14.12. icons: the package names no icon yet; add the freedesktop name (e.g. `view-list-details`) in scaffold.toml when the blueprint takes an icon key and fs-icons offers it · sorted 25.12.: WAITS blueprint icon key
+- [ ] 14.12. sample data: `[sample]` is the generic generator (seed), pictures show lorem words; use the module's three sample flows (`fs-workflow-service --sample`) when the host can take a fixed set · sorted 25.12.: WAITS host fixed sample set
+- [ ] 14.12. write forms (create, change, delete a workflow or step): later, when the module has the commands (edit slice, drafts and accept) · sorted 25.12.: LATER edit slice of the module
+- [ ] 14.12. run view (what runs, state, trail): later, with the runner of the module (own full security review first) · sorted 25.12.: LATER run view (security review first)
+- [ ] 14.12. workflow editor and the steps graph (node editor): later · sorted 25.12.: LATER node editor (module card)
+- [ ] 14.12. per-user views (which workflows a person may see): later, with the module's rights · sorted 25.12.: LATER module rights
+- [ ] 14.12. the flow files package (73 files to `/usr/share/freesynergy/workflows`) and the launcher `fs-workflows` are not part of this repo (C1); check the desktop entry `Exec=fs-workflows` against it · sorted 25.12.: REAL (check Exec=fs-workflows against the installed starter link)
+- [ ] 14.12. NOT verified: the window in a real session with the installed package (`dnf install`, `fs-workflows`); only the picture of the description with sample data was drawn · sorted 25.12.: WAITS user window check
+- [x] 25.12. CLOSED (done: this file exists): 21.12. Add a checklist file · No CHECKLIST.md on origin
+- [x] 25.12. CLOSED (duplicate of line 12 (the dropdown part is line 9, done)): 21.12. Add-card row and dropdown cards · Cards for hiding the add-card row and the host dropdown
+- [x] 25.12. CLOSED (stale: the program exists and is released (v0.0.2, pre-release)): 21.12. Build the workflow program · Procedures as Serverless Workflow 1.0; no code yet, nothing installable; d...
+- [ ] 21.12. Catalog entries for the workflow program not made · the catalog entries need existing tags for the module and program and the frontend id; to be done after the tags · sorted 25.12.: WAITS C3 catalog
+- [x] 25.12. CLOSED (duplicate of line 25): 21.12. Catalog offers for workflow program and module · Catalog offers the workflow program with requirements...
+- [x] 25.12. CLOSED (moved: control flow belongs to the module (fs-module-workflow cards)): 21.12. Control flow in workflows from v1 · Workflows include if, loops (repeat and while) and groups or functi...
+- [x] 25.12. CLOSED (moved: commands as workflow blocks belong to the module and the node graph card there): 21.12. Each program publishes its commands as workflow blocks · Every program publishes its commands and objec...
+- [x] 25.12. CLOSED (duplicate of line 32): 21.12. Flows package not yet in the workflow program · the flow files are not copied and the workflow service...
+- [x] 25.12. CLOSED (summary of lines 10, 16 to 19): 21.12. Out of the first workflow release · Run input off-spec in about 55 tasks, nested tasks, round trip, sea...
+- [ ] 21.12. Program 0.0.1 pins and minimum starter version · the minimum starter version must go from 0.0.25 to 0.14.0, the CI and release callers must pin tool commit 55aca0ac, and the changelog must say read only, not tried · sorted 25.12.: DECISION (the floor 0.0.25 is too low for the layout; the check passed only at 0.15.9, the card names 0.14.0; raise it once an older starter is tried)
+- [ ] 21.12. Program package needs a data-package requirement on the flow files · the program's scaffold file gets a data entry for the flow package, so installing the program pulls the flows; this is a change on the program repo · sorted 25.12.: WAITS first tag of fs-workflow-flows
+- [x] 25.12. CLOSED (stale: the clone exists and origin was checked (v0.0.1 and v0.0.2 are tagged)): 21.12. Program repo not checked · no local clone exists and origin was not checked
+- [ ] 21.12. Reminders as an adjustable workflow · Reminders appear on the device and by mail or message, set up as a workflow · sorted 25.12.: LATER (idea, module/other programs)
+- [ ] 21.12. Rules over several modules as workflows · Rules that span modules are workflows (always traceable), not a new module · sorted 25.12.: LATER (idea, module)
+- [ ] 21.12. Run object wraps work · The run (Lauf) is a content-neutral object that wraps the work, collects data per station and is usable elsewhere; it only collects, it computes nothing · sorted 25.12.: LATER (module run object, done there)
+- [ ] 21.12. Share-setup workflow for single-person installs · When someone else joins a single-person install, a workflow "set up sharing" configures it; the single-person owner is admin automatically · sorted 25.12.: LATER (idea)
+- [ ] 21.12. Status command returns states, not yes or no · The check command becomes a status command with several states, part of the workflow; the board is only a view · sorted 25.12.: LATER (idea)
+- [ ] 21.12. Surveys as workflows across several screens · A survey is a workflow spanning several screens · sorted 25.12.: LATER (idea)
+- [x] 25.12. CLOSED (stale: the Windows run of v0.0.2 is green): 21.12. Windows job on workflows program · Windows job red on generated install line for the data package; gene...
+- [x] 25.12. CLOSED (stale: the module is tagged (v0.4.2) and the Windows run is green): 21.12. Windows red on version-unknown workflow module · Windows job red only because module workflow 0.0.1 has...
+- [x] 25.12. CLOSED (stale: the module exists and serves the flows): 21.12. Workflow language not built · the workflow language (Serverless Workflow) is decided, but the workflow...
+- [x] 25.12. CLOSED (done: the list is a permanent grid (line 9)): 21.12. Workflow list pane shows one workflow only · The list pane shows only one workflow and cannot switch by...
+- [x] 25.12. CLOSED (stale: the check run of main and v0.0.2 is green): 21.12. Workflow program check fails on the neutral check install · the neutral check cannot install its tool a...
+- [x] 25.12. CLOSED (done: v0.0.2 is released (pre-release)): 21.12. Workflow program first working version · Release a first working version of the workflow program with r...
+- [x] 25.12. CLOSED (done: v0.0.2 is released (pre-release)): 21.12. Workflow program has no release · the workflow program has no tag or release and 16 open checklist card...
+- [ ] 21.12. Workflow steps generated from contracts · Workflow steps are generated from the contracts, like CLI and MCP commands · sorted 25.12.: LATER (module)
+- [x] 25.12. CLOSED (summary of lines 10, 12, 21): 21.12. Workflows program description · description pushed; open: the list pane shows one workflow, the add-car...
+- [ ] 22.12. Layout: list and step board are the two panes of a `split` frame in `main` (list left, board right, empty until a row is chosen); not checked with a chosen row in a window yet (needs a `--steps` click file); a place width attribute for the side is not in the format (card to C6 only if a use appears). · sorted 25.12.: WAITS user window check
