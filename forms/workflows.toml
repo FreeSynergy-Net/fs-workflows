@@ -53,7 +53,7 @@ frame = "workbench"
 navigation = "list-detail"
 
 # The list of the workflows: a permanent list (block `grid`, form rows@1.2.0) that shows ALL of source 2 (title, family, name, status, step count) at once, never a
-# dropdown; it and the step board are the two panes of ONE `split` frame in `main` (40 / 34 / 26, a movable divider; C6: the side pane width is the workbench's, so the side clips the grid); the row the person takes is the workflow the board shows.
+# dropdown; it, the step board and the detail page are the three panes of ONE `split` frame in `main` (40 / 34 / 26, a movable divider; C6: the side pane width is the workbench's, so the side clips the grid); the row the person takes is the workflow the board shows.
 [[page.place]]
 elem = "frame:workflows/split"
 at = "main"
