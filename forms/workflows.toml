@@ -30,6 +30,14 @@ n = 2
 contract = "workflow@>=0.0.1, <0.1.0"
 type = "Workflow"
 
+# Source 3 = ONE workflow (form single-record@1.3.0, type Workflow, scope `single-record`): title, summary, old names, counts; the id comes from the row chosen in the list (source 2). Read only.
+[[source]]
+elem = "source:3"
+n = 3
+contract = "workflow@>=0.0.1, <0.1.0"
+type = "Workflow"
+scope = "single-record"
+
 [[menu]]
 elem = "menu:0"
 kind = "standard-program"
@@ -45,12 +53,12 @@ frame = "workbench"
 navigation = "list-detail"
 
 # The list of the workflows: a permanent list (block `grid`, form rows@1.2.0) that shows ALL of source 2 (title, family, name, status, step count) at once, never a
-# dropdown; it and the step board are the two panes of ONE `split` frame in `main` (62 / 38, a movable divider; C6: the side pane width is the workbench's, so the side clips the grid); the row the person takes is the workflow the board shows.
+# dropdown; it and the step board are the two panes of ONE `split` frame in `main` (40 / 34 / 26, a movable divider; C6: the side pane width is the workbench's, so the side clips the grid); the row the person takes is the workflow the board shows.
 [[page.place]]
 elem = "frame:workflows/split"
 at = "main"
 frame = "split"
-set = { axis = "row", sizes = "62 38" }
+set = { axis = "row", sizes = "40 34 26" }
 
 [[page.place.place]]
 elem = "block:workflows/list"
@@ -110,6 +118,13 @@ slot = "card-facts"
 nth = 3
 field = "call"
 role = "compact"
+
+# ONE workflow beside the cards (block `detail-page`, form single-record@1.3.0): title, summary, old names, counts of the workflow chosen in the list. No action, no menu: nothing here writes.
+[[page.place.place]]
+elem = "block:workflows/detail"
+at = "pane"
+block = "detail-page"
+source = 3
 
 # States the host shows without code: a locked binding is shown as a notice, never an empty area.
 [[page.place]]

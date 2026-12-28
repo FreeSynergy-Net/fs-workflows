@@ -10,7 +10,6 @@ Sorted 25.12.2026: 44 open lines became 24; every closed line says why and keeps
 - [x] 25.12. CLOSED (done 25.12.: fs-starter 0.15.9 --check-system --description . with the installed module 0.4.2: module-up, read rows 16 records, cards-in-columns 29 records, program-checked ok (the reds are other modules, not this program)): 14.12. verify with the REAL module: the installed fs-starter 0.0.25 refuses the module (`command-capability-un...
 - [x] 14.12. the list is a permanent `grid` (rows form), not a dropdown: all workflows are visible (done 14.12.; user complaint that only one shows)
 - [ ] 14.12. bind the `grid` columns name, title, step count, foreign count and the search by name when the host binds them (fs-forms-run card); not checked in a window yet · sorted 25.12.: WAITS host (fs-forms-run binds)
-- [ ] 14.12. place `single-record@1.3.0` (one workflow: title, summary, old names, counts) beside the cards · sorted 25.12.: REAL (the starter check says single-record@1.3 is not probed)
 - [ ] 14.12. the block `board` draws "+ Karte hinzufuegen" (add card) although nothing is bound; hide it for a read-only source (host card) · sorted 25.12.: WAITS host
 - [ ] 14.12. shared words: no `common.*` set exists yet; when it does, use it for the standard words and keep only `workflows-*` here · sorted 25.12.: WAITS shared words set
 - [ ] 14.12. icons: the package names no icon yet; add the freedesktop name (e.g. `view-list-details`) in scaffold.toml when the blueprint takes an icon key and fs-icons offers it · sorted 25.12.: WAITS blueprint icon key
