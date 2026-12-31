@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The frontend file `forms/workflows.toml` takes the fsf/1 header (`format`, `name`; the retired runner key `exec` and the keys `schema`/`kind` are gone): the same frontend, read by the frontend file reader; no change of the body. (AI-assisted by Claude Sonnet 5.5)
+
 ## 0.0.2 - 22.12.2026
 
 ### English
