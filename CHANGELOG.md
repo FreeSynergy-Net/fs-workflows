@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The program is read from the hand-written `program.toml` (fsp/1): `scaffold.toml`, `packaging/layout/`, the Windows and release callers are gone; `check.yml` runs the docs-only gates (blueprint off); the module need is the released module workflow, `>=0.4.2, <0.5.0`. The icon name `workflow` is a first choice: check it against the icon set. (AI-assisted by Claude Sonnet 5.5)
 - The frontend file `forms/workflows.toml` takes the fsf/1 header (`format`, `name`; the retired runner key `exec` and the keys `schema`/`kind` are gone): the same frontend, read by the frontend file reader; no change of the body. (AI-assisted by Claude Sonnet 5.5)
 
 ## 0.0.2 - 22.12.2026

@@ -1,0 +1,22 @@
+format = "fsp/1"
+role = "program"
+
+# The program file of fs-workflows (format fsp/1, read by fs-format-fsp `parse_program`): the program, the module it needs and its frontend.
+# Hand-written; it is the one file the installed program is read from: no layout file, no generator.
+# Module need: the released module workflow (it owns the types Workflow and Step and serves the forms rows@1.2.0, single-record@1.3.0 and cards-in-columns@1.4.0; it has no write command, so this program only shows them). The range follows the 0.x rule (no minor jump) from the released tag v0.4.2.
+# Frontend `workflows`: the forms description forms/workflows.toml. The engine it opens in is named in the header of the frontend file, not here.
+
+[program]
+name = "workflows"
+version = "0.0.2"
+title = "workflows-title"
+icon = "workflow"
+
+[[module]]
+name = "workflow"
+requires = ">=0.4.2, <0.5.0"
+
+[[frontend]]
+name = "workflows"
+description = "forms/workflows.toml"
+start = true

@@ -3,7 +3,7 @@
 Status: the first version is a read-only view. What is not built says so (see CHECKLIST.md).
 
 ## What it is
-A program in the FreeSynergy model (ADR 0076: procedures, the "how"). It is a pure description (CLAUDE.md section 12: no code, no own types, no copies): `scaffold.toml` (the manifest), `forms/workflows.toml` (the layout), `catalog/`, `packaging/`. The window is drawn by the forms host (`fs-starter`, `fs-forms-run`).
+A program in the FreeSynergy model (ADR 0076: procedures, the "how"). It is a pure description (CLAUDE.md section 12: no code, no own types, no copies): `program.toml` (the program file), `forms/workflows.toml` (the layout), `catalog/`, `packaging/`. The window is drawn by the forms host (`fs-starter`, `fs-forms-run`).
 
 ## What it shows
 - The LIST of the workflows (form `rows@1.2.0` of the module `workflow`: name, title, step count, foreign count; search by name or title).
